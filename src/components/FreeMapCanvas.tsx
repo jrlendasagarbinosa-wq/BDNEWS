@@ -124,12 +124,34 @@ export function FreeMapCanvas({
     tileLayerRef.current = layer;
   }, [isDark]);
 
-  // Camera pan/zoom updates
+  // Camera pan/zoom updates (avoid flyTo on initial mount or zero-size container)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !camera.key || camera.key === lastCameraKeyRef.current) return;
     lastCameraKeyRef.current = camera.key;
-    map.flyTo([camera.lat, camera.lng], camera.zoom, { duration: 0.6 });
+
+    if (camera.key === 'init') return;
+    if (
+      !Number.isFinite(camera.lat) ||
+      !Number.isFinite(camera.lng) ||
+      !Number.isFinite(camera.zoom)
+    ) {
+      return;
+    }
+
+    map.invalidateSize();
+    const size = map.getSize();
+    const target: L.LatLngExpression = [camera.lat, camera.lng];
+    if (!size || size.x <= 0 || size.y <= 0) {
+      map.setView(target, camera.zoom, { animate: false });
+      return;
+    }
+
+    try {
+      map.flyTo(target, camera.zoom, { duration: 0.6 });
+    } catch {
+      map.setView(target, camera.zoom, { animate: false });
+    }
   }, [camera.lat, camera.lng, camera.zoom, camera.key]);
 
   // Render district hotspot circles
@@ -152,7 +174,7 @@ export function FreeMapCanvas({
 
     for (const dist of districts) {
       const st = statsByDistrict[dist.id];
-      if (!st) continue;
+      if (!st || !Number.isFinite(dist.lat) || !Number.isFinite(dist.lng)) continue;
       const color = getSeverityColor(st.maxSev, isDark);
       const radius = Math.min(46000, 9000 + Math.sqrt(st.count) * 7800);
 
@@ -186,6 +208,7 @@ export function FreeMapCanvas({
     if (!enabled) return;
 
     for (const { ev, lat, lng } of positionedIncidents) {
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
       const size = ev.severity >= 4 ? 22 : ev.severity === 3 ? 18 : 15;
       const color = getCategoryColor(ev.primaryCategory, isDark);
       const icon = L.divIcon({
