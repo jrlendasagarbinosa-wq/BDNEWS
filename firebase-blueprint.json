@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "CitizenReport": {
+      "title": "CitizenReport",
+      "description": "Public civic safety incident report submitted by an authenticated user via Google Sign-In. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document identifier matching reportId.",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the creator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether the incident report is visible on the public crime map."
+        },
+        "districtId": {
+          "type": "string",
+          "description": "Canonical Bangladesh district slug.",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "district": {
+          "type": "string",
+          "description": "District name in Bengali.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "districtEn": {
+          "type": "string",
+          "description": "District name in English.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "division": {
+          "type": "string",
+          "description": "Division name in Bengali.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "location": {
+          "type": "string",
+          "description": "Upazila, thana, or specific area label.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitude coordinate within Bangladesh bounds."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Longitude coordinate within Bangladesh bounds."
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Formatted Bengali date label.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "isoDate": {
+          "type": "string",
+          "description": "ISO date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "startDayIndex": {
+          "type": "number",
+          "description": "Timeline day index (1-59)."
+        },
+        "endDayIndex": {
+          "type": "number",
+          "description": "Timeline end day index (1-59)."
+        },
+        "categories": {
+          "type": "array",
+          "description": "Bounded list of incident category slugs (1-5 items)."
+        },
+        "primaryCategory": {
+          "type": "string",
+          "description": "Primary incident category.",
+          "enum": ["fatality", "arson", "cocktail", "clash", "arrest"]
+        },
+        "severity": {
+          "type": "number",
+          "description": "Severity level from 1 (low) to 4 (critical)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Brief incident headline.",
+          "minLength": 4,
+          "maxLength": 140
+        },
+        "details": {
+          "type": "string",
+          "description": "Detailed incident description.",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "origin": {
+          "type": "string",
+          "description": "Data provenance marker.",
+          "enum": ["citizen"]
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "Optional verified http/https news link.",
+          "maxLength": 500,
+          "pattern": "^https?://.+"
+        },
+        "status": {
+          "type": "string",
+          "description": "Moderation lifecycle status.",
+          "enum": ["submitted", "verified", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "isPublic",
+        "districtId",
+        "district",
+        "districtEn",
+        "division",
+        "location",
+        "lat",
+        "lng",
+        "dateLabel",
+        "isoDate",
+        "startDayIndex",
+        "endDayIndex",
+        "categories",
+        "primaryCategory",
+        "severity",
+        "summary",
+        "details",
+        "origin",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedIncident": {
+      "title": "SavedIncident",
+      "description": "User-specific bookmarked incident reference stored under the owner's private path.",
+      "type": "object",
+      "properties": {
+        "incidentId": {
+          "type": "string",
+          "description": "ID of the bookmarked incident.",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the bookmark owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Incident headline snapshot.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "district": {
+          "type": "string",
+          "description": "District name snapshot.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Date label snapshot.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "primaryCategory": {
+          "type": "string",
+          "description": "Primary incident category.",
+          "enum": ["fatality", "arson", "cocktail", "clash", "arrest"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when bookmarked."
+        }
+      },
+      "required": [
+        "incidentId",
+        "ownerId",
+        "summary",
+        "district",
+        "dateLabel",
+        "primaryCategory",
+        "createdAt"
+      ]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server-provisioned admin role flag. Read-only for the owning user.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Admin privilege marker."
+        }
+      },
+      "required": ["enabled"]
+    }
+  },
+  "firestore": {
+    "/citizen_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CitizenReport" },
+      "description": "Community-submitted civic incident reports visible on the public Bangladesh Crime Map."
+    },
+    "/users/{userId}/saved_incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/SavedIncident" },
+      "description": "Private incident bookmarks owned strictly by the authenticated user."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Read-only admin registry managed solely via Firebase console."
+    }
+  }
+}

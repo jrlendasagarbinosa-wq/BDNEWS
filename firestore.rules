@@ -1,0 +1,308 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Shared hardened primitives ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'jrlendasagarbinosa@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidCategory(cat) {
+      return cat in ['fatality', 'arson', 'cocktail', 'clash', 'arrest'];
+    }
+
+    // Validation blueprint synced verbatim with firebase-blueprint.json
+    function isValidCitizenReport(data) {
+      return data.id is string
+        && data.id.size() >= 4
+        && data.id.size() <= 128
+        && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.authorId is string
+        && data.authorId.size() >= 1
+        && data.authorId.size() <= 128
+        && data.authorId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.isPublic is bool
+        && data.districtId is string
+        && data.districtId.size() >= 2
+        && data.districtId.size() <= 64
+        && data.districtId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.district is string
+        && data.district.size() >= 1
+        && data.district.size() <= 100
+        && data.districtEn is string
+        && data.districtEn.size() >= 1
+        && data.districtEn.size() <= 100
+        && data.division is string
+        && data.division.size() >= 1
+        && data.division.size() <= 60
+        && data.location is string
+        && data.location.size() >= 1
+        && data.location.size() <= 140
+        && data.lat is number
+        && data.lat >= 20.0
+        && data.lat <= 27.0
+        && data.lng is number
+        && data.lng >= 87.0
+        && data.lng <= 93.0
+        && data.dateLabel is string
+        && data.dateLabel.size() >= 1
+        && data.dateLabel.size() <= 60
+        && data.isoDate is string
+        && data.isoDate.size() == 10
+        && data.isoDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.startDayIndex is number
+        && data.startDayIndex >= 1
+        && data.startDayIndex <= 59
+        && data.endDayIndex is number
+        && data.endDayIndex >= data.startDayIndex
+        && data.endDayIndex <= 59
+        && data.categories is list
+        && data.categories.size() >= 1
+        && data.categories.size() <= 5
+        && isValidCategory(data.categories[0])
+        && data.categories.hasOnly(['fatality', 'arson', 'cocktail', 'clash', 'arrest'])
+        && data.primaryCategory is string
+        && isValidCategory(data.primaryCategory)
+        && data.severity is number
+        && data.severity >= 1
+        && data.severity <= 4
+        && data.summary is string
+        && data.summary.size() >= 4
+        && data.summary.size() <= 140
+        && data.details is string
+        && data.details.size() >= 1
+        && data.details.size() <= 600
+        && data.origin == 'citizen'
+        && data.status in ['submitted', 'verified', 'archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (
+          !('sourceUrl' in data)
+          || (
+            data.sourceUrl is string
+            && data.sourceUrl.size() <= 500
+            && data.sourceUrl.matches('^https?://.+')
+          )
+        );
+    }
+
+    function hasStrictCitizenReportKeys(data) {
+      return data.keys().hasAll([
+        'id',
+        'authorId',
+        'isPublic',
+        'districtId',
+        'district',
+        'districtEn',
+        'division',
+        'location',
+        'lat',
+        'lng',
+        'dateLabel',
+        'isoDate',
+        'startDayIndex',
+        'endDayIndex',
+        'categories',
+        'primaryCategory',
+        'severity',
+        'summary',
+        'details',
+        'origin',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id',
+        'authorId',
+        'isPublic',
+        'districtId',
+        'district',
+        'districtEn',
+        'division',
+        'location',
+        'lat',
+        'lng',
+        'dateLabel',
+        'isoDate',
+        'startDayIndex',
+        'endDayIndex',
+        'categories',
+        'primaryCategory',
+        'severity',
+        'summary',
+        'details',
+        'origin',
+        'sourceUrl',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ]);
+    }
+
+    function isValidSavedIncident(data) {
+      return data.incidentId is string
+        && data.incidentId.size() >= 2
+        && data.incidentId.size() <= 128
+        && data.incidentId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.summary is string
+        && data.summary.size() >= 1
+        && data.summary.size() <= 200
+        && data.district is string
+        && data.district.size() >= 1
+        && data.district.size() <= 100
+        && data.dateLabel is string
+        && data.dateLabel.size() >= 1
+        && data.dateLabel.size() <= 60
+        && data.primaryCategory is string
+        && isValidCategory(data.primaryCategory)
+        && data.createdAt is timestamp;
+    }
+
+    // ---- Citizen Incident Reports (non-PII civic reports) ----
+    match /citizen_reports/{reportId} {
+      allow get: if isValidId(reportId) && (
+        existing().isPublic == true ||
+        (isSignedIn() && existing().authorId == request.auth.uid) ||
+        isAdmin()
+      );
+
+      allow list: if existing().isPublic == true
+        || (isSignedIn() && existing().authorId == request.auth.uid)
+        || isAdmin();
+
+      allow create: if isVerified()
+        && isValidId(reportId)
+        && hasStrictCitizenReportKeys(incoming())
+        && isValidCitizenReport(incoming())
+        && incoming().id == reportId
+        && incoming().authorId == request.auth.uid
+        && incoming().origin == 'citizen'
+        && incoming().status == 'submitted'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(reportId)
+        && isValidCitizenReport(incoming())
+        && incoming().id == existing().id
+        && incoming().authorId == existing().authorId
+        && incoming().origin == existing().origin
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Admin moderation override (can un-archive or verify)
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'isPublic', 'updatedAt'])
+          )
+          ||
+          // Tier 2: Owner edits non-terminal report
+          (
+            existing().authorId == request.auth.uid
+            && existing().status != 'archived'
+            && incoming().status == existing().status
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'summary',
+              'details',
+              'location',
+              'severity',
+              'primaryCategory',
+              'categories',
+              'sourceUrl',
+              'isPublic',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerified()
+        && isValidId(reportId)
+        && (existing().authorId == request.auth.uid || isAdmin());
+    }
+
+    // ---- Private User Bookmarks / Saved Incidents ----
+    match /users/{userId}/saved_incidents/{incidentId} {
+      allow get: if isSignedIn()
+        && isValidId(userId)
+        && isValidId(incidentId)
+        && request.auth.uid == userId;
+
+      allow list: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidId(incidentId)
+        && request.auth.uid == userId
+        && incoming().keys().hasAll([
+          'incidentId',
+          'ownerId',
+          'summary',
+          'district',
+          'dateLabel',
+          'primaryCategory',
+          'createdAt'
+        ])
+        && incoming().keys().hasOnly([
+          'incidentId',
+          'ownerId',
+          'summary',
+          'district',
+          'dateLabel',
+          'primaryCategory',
+          'createdAt'
+        ])
+        && isValidSavedIncident(incoming())
+        && incoming().incidentId == incidentId
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerified()
+        && isValidId(userId)
+        && isValidId(incidentId)
+        && request.auth.uid == userId;
+    }
+
+    // ---- Read-only Admin Registry ----
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

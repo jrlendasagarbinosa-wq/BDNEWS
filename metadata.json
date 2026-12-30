@@ -1,0 +1,6 @@
+{
+  "name": "CrimeSpot Bangladesh · ঘটনাক্রম ও নিরাপত্তা মানচিত্র",
+  "description": "বাংলাদেশের ৬৪ জেলা ও ৫৩৪ থানার ক্রোনোলজিকাল ঘটনাক্রম, অপরাধ পরিসংখ্যান, সংবাদ সূত্র ও লাইভ ইন্টারেক্টিভ মানচিত্র — CrimeSpot BD এবং IncidentMap 2026 এর সমন্বিত প্ল্যাটফর্ম।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

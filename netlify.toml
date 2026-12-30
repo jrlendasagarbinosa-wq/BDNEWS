@@ -1,0 +1,38 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["src/data/*.json"]
+
+[[redirects]]
+  from = "/api/crawl/status"
+  to = "/.netlify/functions/crawl?action=status"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/crawl/reports"
+  to = "/.netlify/functions/crawl?action=reports"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/crawl/run"
+  to = "/.netlify/functions/crawl?action=run"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

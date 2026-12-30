@@ -1,0 +1,1230 @@
+[
+  {
+    "id": "prothomalo-com",
+    "nameBn": "প্রথম আলো",
+    "nameEn": "প্রথম আলো",
+    "domain": "prothomalo.com",
+    "url": "https://www.prothomalo.com/",
+    "rssUrl": "https://www.prothomalo.com/feed",
+    "type": "national_daily"
+  },
+  {
+    "id": "bd-pratidin-com",
+    "nameBn": "বাংলাদেশ প্রতিদিন",
+    "nameEn": "বাংলাদেশ প্রতিদিন",
+    "domain": "bd-pratidin.com",
+    "url": "https://www.bd-pratidin.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "ittefaq-com-bd",
+    "nameBn": "দৈনিক ইত্তেফাক",
+    "nameEn": "দৈনিক ইত্তেফাক",
+    "domain": "ittefaq.com.bd",
+    "url": "https://www.ittefaq.com.bd/",
+    "type": "national_daily"
+  },
+  {
+    "id": "jugantor-com",
+    "nameBn": "যুগান্তর",
+    "nameEn": "যুগান্তর",
+    "domain": "jugantor.com",
+    "url": "https://www.jugantor.com/",
+    "rssUrl": "https://www.jugantor.com/feed/rss.xml",
+    "type": "national_daily"
+  },
+  {
+    "id": "kalerkantho-com",
+    "nameBn": "কালের কণ্ঠ",
+    "nameEn": "কালের কণ্ঠ",
+    "domain": "kalerkantho.com",
+    "url": "https://www.kalerkantho.com/",
+    "rssUrl": "https://www.kalerkantho.com/rss.xml",
+    "type": "national_daily"
+  },
+  {
+    "id": "samakal-com",
+    "nameBn": "সমকাল",
+    "nameEn": "সমকাল",
+    "domain": "samakal.com",
+    "url": "https://samakal.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "mzamin-com",
+    "nameBn": "মানবজমিন",
+    "nameEn": "মানবজমিন",
+    "domain": "mzamin.com",
+    "url": "https://mzamin.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "dailyjanakantha-com",
+    "nameBn": "দৈনিক জনকণ্ঠ",
+    "nameEn": "দৈনিক জনকণ্ঠ",
+    "domain": "dailyjanakantha.com",
+    "url": "https://www.dailyjanakantha.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "dailynayadiganta-com",
+    "nameBn": "নয়া দিগন্ত",
+    "nameEn": "নয়া দিগন্ত",
+    "domain": "dailynayadiganta.com",
+    "url": "https://www.dailynayadiganta.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "dailyinqilab-com",
+    "nameBn": "দৈনিক ইনকিলাব",
+    "nameEn": "দৈনিক ইনকিলাব",
+    "domain": "dailyinqilab.com",
+    "url": "https://dailyinqilab.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "sangbad-net-bd",
+    "nameBn": "দৈনিক সংবাদ",
+    "nameEn": "দৈনিক সংবাদ",
+    "domain": "sangbad.net.bd",
+    "url": "https://sangbad.net.bd/",
+    "type": "national_daily"
+  },
+  {
+    "id": "jaijaidinbd-com",
+    "nameBn": "যায়যায়দিন",
+    "nameEn": "যায়যায়দিন",
+    "domain": "jaijaidinbd.com",
+    "url": "https://www.jaijaidinbd.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "ajkerpatrika-com",
+    "nameBn": "আজকের পত্রিকা",
+    "nameEn": "আজকের পত্রিকা",
+    "domain": "ajkerpatrika.com",
+    "url": "https://www.ajkerpatrika.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "deshrupantor-com",
+    "nameBn": "দেশ রূপান্তর",
+    "nameEn": "দেশ রূপান্তর",
+    "domain": "deshrupantor.com",
+    "url": "https://www.deshrupantor.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "protidinerbangladesh-com",
+    "nameBn": "প্রতিদিনের বাংলাদেশ",
+    "nameEn": "প্রতিদিনের বাংলাদেশ",
+    "domain": "protidinerbangladesh.com",
+    "url": "https://protidinerbangladesh.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "shomoyeralo-com",
+    "nameBn": "সময়ের আলো",
+    "nameEn": "সময়ের আলো",
+    "domain": "shomoyeralo.com",
+    "url": "https://www.shomoyeralo.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "manobkantha-com-bd",
+    "nameBn": "মানবকণ্ঠ",
+    "nameEn": "মানবকণ্ঠ",
+    "domain": "manobkantha.com.bd",
+    "url": "https://www.manobkantha.com.bd/",
+    "type": "national_daily"
+  },
+  {
+    "id": "amarsangbad-com",
+    "nameBn": "আমার সংবাদ",
+    "nameEn": "আমার সংবাদ",
+    "domain": "amarsangbad.com",
+    "url": "https://www.amarsangbad.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "bhorerkagoj-com",
+    "nameBn": "ভোরের কাগজ",
+    "nameEn": "ভোরের কাগজ",
+    "domain": "bhorerkagoj.com",
+    "url": "https://www.bhorerkagoj.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "dailysangram-com",
+    "nameBn": "দৈনিক সংগ্রাম",
+    "nameEn": "দৈনিক সংগ্রাম",
+    "domain": "dailysangram.com",
+    "url": "https://dailysangram.com/",
+    "type": "national_daily"
+  },
+  {
+    "id": "thedailystar-net",
+    "nameBn": "The Daily Star",
+    "nameEn": "The Daily Star",
+    "domain": "thedailystar.net",
+    "url": "https://www.thedailystar.net/",
+    "rssUrl": "https://www.thedailystar.net/frontpage/rss.xml",
+    "type": "english_daily"
+  },
+  {
+    "id": "dhakatribune-com",
+    "nameBn": "Dhaka Tribune",
+    "nameEn": "Dhaka Tribune",
+    "domain": "dhakatribune.com",
+    "url": "https://www.dhakatribune.com/",
+    "rssUrl": "https://www.dhakatribune.com/feed/",
+    "type": "english_daily"
+  },
+  {
+    "id": "newagebd-net",
+    "nameBn": "New Age",
+    "nameEn": "New Age",
+    "domain": "newagebd.net",
+    "url": "https://www.newagebd.net/",
+    "type": "english_daily"
+  },
+  {
+    "id": "daily-sun-com",
+    "nameBn": "Daily Sun",
+    "nameEn": "Daily Sun",
+    "domain": "daily-sun.com",
+    "url": "https://www.daily-sun.com/",
+    "rssUrl": "https://www.daily-sun.com/rss.xml",
+    "type": "english_daily"
+  },
+  {
+    "id": "thefinancialexpress-com-bd",
+    "nameBn": "The Financial Express",
+    "nameEn": "The Financial Express",
+    "domain": "thefinancialexpress.com.bd",
+    "url": "https://thefinancialexpress.com.bd/",
+    "type": "english_daily"
+  },
+  {
+    "id": "tbsnews-net",
+    "nameBn": "The Business Standard",
+    "nameEn": "The Business Standard",
+    "domain": "tbsnews.net",
+    "url": "https://www.tbsnews.net/",
+    "rssUrl": "https://www.tbsnews.net/rss.xml",
+    "type": "english_daily"
+  },
+  {
+    "id": "observerbd-com",
+    "nameBn": "The Daily Observer",
+    "nameEn": "The Daily Observer",
+    "domain": "observerbd.com",
+    "url": "https://www.observerbd.com/",
+    "type": "english_daily"
+  },
+  {
+    "id": "businesspostbd-com",
+    "nameBn": "The Business Post",
+    "nameEn": "The Business Post",
+    "domain": "businesspostbd.com",
+    "url": "https://businesspostbd.com/",
+    "type": "english_daily"
+  },
+  {
+    "id": "dailyasianage-com",
+    "nameBn": "The Asian Age",
+    "nameEn": "The Asian Age",
+    "domain": "dailyasianage.com",
+    "url": "https://dailyasianage.com/",
+    "type": "english_daily"
+  },
+  {
+    "id": "thedailynewnation-com",
+    "nameBn": "The New Nation",
+    "nameEn": "The New Nation",
+    "domain": "thedailynewnation.com",
+    "url": "https://thedailynewnation.com/",
+    "type": "english_daily"
+  },
+  {
+    "id": "bdnews24-com",
+    "nameBn": "বিডিনিউজ২৪",
+    "nameEn": "বিডিনিউজ২৪",
+    "domain": "bdnews24.com",
+    "url": "https://bdnews24.com/",
+    "rssUrl": "https://bangla.bdnews24.com/?widgetName=rssfeed&widgetId=1150&getXmlFeed=true",
+    "type": "online_portal"
+  },
+  {
+    "id": "banglatribune-com",
+    "nameBn": "বাংলা ট্রিবিউন",
+    "nameEn": "বাংলা ট্রিবিউন",
+    "domain": "banglatribune.com",
+    "url": "https://www.banglatribune.com/",
+    "type": "online_portal"
+  },
+  {
+    "id": "jagonews24-com",
+    "nameBn": "জাগোনিউজ২৪",
+    "nameEn": "জাগোনিউজ২৪",
+    "domain": "jagonews24.com",
+    "url": "https://www.jagonews24.com/",
+    "rssUrl": "https://www.jagonews24.com/rss/rss.xml",
+    "type": "online_portal"
+  },
+  {
+    "id": "dhakapost-com",
+    "nameBn": "ঢাকা পোস্ট",
+    "nameEn": "ঢাকা পোস্ট",
+    "domain": "dhakapost.com",
+    "url": "https://www.dhakapost.com/",
+    "rssUrl": "https://www.dhakapost.com/rss/rss.xml",
+    "type": "online_portal"
+  },
+  {
+    "id": "risingbd-com",
+    "nameBn": "রাইজিংবিডি",
+    "nameEn": "রাইজিংবিডি",
+    "domain": "risingbd.com",
+    "url": "https://www.risingbd.com/",
+    "rssUrl": "https://www.risingbd.com/rss/rss.xml",
+    "type": "online_portal"
+  },
+  {
+    "id": "banglanews24-com",
+    "nameBn": "বাংলানিউজ২৪",
+    "nameEn": "বাংলানিউজ২৪",
+    "domain": "banglanews24.com",
+    "url": "https://www.banglanews24.com/",
+    "rssUrl": "https://www.banglanews24.com/rss/rss.xml",
+    "type": "online_portal"
+  },
+  {
+    "id": "sarabangla-net",
+    "nameBn": "সারাবাংলা",
+    "nameEn": "সারাবাংলা",
+    "domain": "sarabangla.net",
+    "url": "https://sarabangla.net/",
+    "type": "online_portal"
+  },
+  {
+    "id": "barta24-com",
+    "nameBn": "বার্তা২৪",
+    "nameEn": "বার্তা২৪",
+    "domain": "barta24.com",
+    "url": "https://barta24.com/",
+    "type": "online_portal"
+  },
+  {
+    "id": "newsbangla24-com",
+    "nameBn": "নিউজবাংলা২৪",
+    "nameEn": "নিউজবাংলা২৪",
+    "domain": "newsbangla24.com",
+    "url": "https://www.newsbangla24.com/",
+    "type": "online_portal"
+  },
+  {
+    "id": "dhakatimes24-com",
+    "nameBn": "ঢাকা টাইমস",
+    "nameEn": "ঢাকা টাইমস",
+    "domain": "dhakatimes24.com",
+    "url": "https://www.dhakatimes24.com/",
+    "type": "online_portal"
+  },
+  {
+    "id": "banglainsider-com",
+    "nameBn": "বাংলা ইনসাইডার",
+    "nameEn": "বাংলা ইনসাইডার",
+    "domain": "banglainsider.com",
+    "url": "https://www.banglainsider.com/",
+    "type": "online_portal"
+  },
+  {
+    "id": "arthosuchak-com",
+    "nameBn": "অর্থসূচক",
+    "nameEn": "অর্থসূচক",
+    "domain": "arthosuchak.com",
+    "url": "https://www.arthosuchak.com/",
+    "type": "online_portal"
+  },
+  {
+    "id": "sharebiz-net",
+    "nameBn": "শেয়ার বিজ",
+    "nameEn": "শেয়ার বিজ",
+    "domain": "sharebiz.net",
+    "url": "https://sharebiz.net/",
+    "type": "online_portal"
+  },
+  {
+    "id": "bssnews-net",
+    "nameBn": "বাংলাদেশ সংবাদ সংস্থা (বাসস)",
+    "nameEn": "বাংলাদেশ সংবাদ সংস্থা (বাসস)",
+    "domain": "bssnews.net",
+    "url": "https://www.bssnews.net/",
+    "type": "official_agency"
+  },
+  {
+    "id": "unb-com-bd",
+    "nameBn": "ইউনাইটেড নিউজ অব বাংলাদেশ",
+    "nameEn": "ইউনাইটেড নিউজ অব বাংলাদেশ",
+    "domain": "unb.com.bd",
+    "url": "https://unb.com.bd/",
+    "type": "official_agency"
+  },
+  {
+    "id": "somoynews-tv",
+    "nameBn": "সময় টিভি",
+    "nameEn": "সময় টিভি",
+    "domain": "somoynews.tv",
+    "url": "https://www.somoynews.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "jamuna-tv",
+    "nameBn": "যমুনা টিভি",
+    "nameEn": "যমুনা টিভি",
+    "domain": "jamuna.tv",
+    "url": "https://jamuna.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "channel24bd-tv",
+    "nameBn": "চ্যানেল ২৪",
+    "nameEn": "চ্যানেল ২৪",
+    "domain": "channel24bd.tv",
+    "url": "https://www.channel24bd.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "ekattor-tv",
+    "nameBn": "একাত্তর টিভি",
+    "nameEn": "একাত্তর টিভি",
+    "domain": "ekattor.tv",
+    "url": "https://ekattor.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "independent24-com",
+    "nameBn": "ইন্ডিপেনডেন্ট টিভি",
+    "nameEn": "ইন্ডিপেনডেন্ট টিভি",
+    "domain": "independent24.com",
+    "url": "https://www.independent24.com/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "dbcnews-tv",
+    "nameBn": "ডিবিসি নিউজ",
+    "nameEn": "ডিবিসি নিউজ",
+    "domain": "dbcnews.tv",
+    "url": "https://dbcnews.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "ntvbd-com",
+    "nameBn": "এনটিভি",
+    "nameEn": "এনটিভি",
+    "domain": "ntvbd.com",
+    "url": "https://www.ntvbd.com/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "atnnewstv-com",
+    "nameBn": "এটিএন নিউজ",
+    "nameEn": "এটিএন নিউজ",
+    "domain": "atnnewstv.com",
+    "url": "https://www.atnnewstv.com/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "nagorik-com",
+    "nameBn": "নাগরিক টিভি",
+    "nameEn": "নাগরিক টিভি",
+    "domain": "nagorik.com",
+    "url": "https://nagorik.com/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "ekhon-tv",
+    "nameBn": "এখন টিভি",
+    "nameEn": "এখন টিভি",
+    "domain": "ekhon.tv",
+    "url": "https://ekhon.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "channelionline-com",
+    "nameBn": "চ্যানেল আই",
+    "nameEn": "চ্যানেল আই",
+    "domain": "channelionline.com",
+    "url": "https://www.channelionline.com/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "rtvonline-com",
+    "nameBn": "আরটিভি",
+    "nameEn": "আরটিভি",
+    "domain": "rtvonline.com",
+    "url": "https://www.rtvonline.com/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "atnbangla-tv",
+    "nameBn": "এটিএন বাংলা",
+    "nameEn": "এটিএন বাংলা",
+    "domain": "atnbangla.tv",
+    "url": "https://www.atnbangla.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "banglavision-tv",
+    "nameBn": "বাংলাভিশন",
+    "nameEn": "বাংলাভিশন",
+    "domain": "banglavision.tv",
+    "url": "https://www.banglavision.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "boishakhionline-com",
+    "nameBn": "বৈশাখী টিভি",
+    "nameEn": "বৈশাখী টিভি",
+    "domain": "boishakhionline.com",
+    "url": "https://www.boishakhionline.com/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "maasranga-tv",
+    "nameBn": "মাছরাঙা টিভি",
+    "nameEn": "মাছরাঙা টিভি",
+    "domain": "maasranga.tv",
+    "url": "https://maasranga.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "satv-tv",
+    "nameBn": "এসএ টিভি",
+    "nameEn": "এসএ টিভি",
+    "domain": "satv.tv",
+    "url": "https://www.satv.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "deshtv-tv",
+    "nameBn": "দেশ টিভি",
+    "nameEn": "দেশ টিভি",
+    "domain": "deshtv.tv",
+    "url": "https://www.deshtv.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "mohona-tv",
+    "nameBn": "মোহনা টিভি",
+    "nameEn": "মোহনা টিভি",
+    "domain": "mohona.tv",
+    "url": "https://mohona.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "mytvbd-tv",
+    "nameBn": "মাই টিভি",
+    "nameEn": "মাই টিভি",
+    "domain": "mytvbd.tv",
+    "url": "https://mytvbd.tv/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "btv-gov-bd",
+    "nameBn": "বাংলাদেশ টেলিভিশন",
+    "nameEn": "বাংলাদেশ টেলিভিশন",
+    "domain": "btv.gov.bd",
+    "url": "https://btv.gov.bd/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "sangsadtv-gov-bd",
+    "nameBn": "সংসদ বাংলাদেশ টেলিভিশন",
+    "nameEn": "সংসদ বাংলাদেশ টেলিভিশন",
+    "domain": "sangsadtv.gov.bd",
+    "url": "https://sangsadtv.gov.bd/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "globaltvbd-com",
+    "nameBn": "গ্লোবাল টিভি",
+    "nameEn": "গ্লোবাল টিভি",
+    "domain": "globaltvbd.com",
+    "url": "https://globaltvbd.com/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "anandatvbd-com",
+    "nameBn": "আনন্দ টিভি",
+    "nameEn": "আনন্দ টিভি",
+    "domain": "anandatvbd.com",
+    "url": "https://anandatvbd.com/",
+    "type": "tv_channel"
+  },
+  {
+    "id": "dainikazadi-net",
+    "nameBn": "দৈনিক আজাদী",
+    "nameEn": "দৈনিক আজাদী",
+    "domain": "dainikazadi.net",
+    "url": "https://dainikazadi.net/",
+    "type": "regional_local"
+  },
+  {
+    "id": "dainikpurbokone-net",
+    "nameBn": "দৈনিক পূর্বকোণ",
+    "nameEn": "দৈনিক পূর্বকোণ",
+    "domain": "dainikpurbokone.net",
+    "url": "https://dainikpurbokone.net/",
+    "type": "regional_local"
+  },
+  {
+    "id": "purbodesh-com",
+    "nameBn": "দৈনিক পূর্বদেশ",
+    "nameEn": "দৈনিক পূর্বদেশ",
+    "domain": "purbodesh.com",
+    "url": "https://purbodesh.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "suprobhat-com",
+    "nameBn": "সুপ্রভাত বাংলাদেশ",
+    "nameEn": "সুপ্রভাত বাংলাদেশ",
+    "domain": "suprobhat.com",
+    "url": "https://suprobhat.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "ctgpratidin-com",
+    "nameBn": "চট্টগ্রাম প্রতিদিন",
+    "nameEn": "চট্টগ্রাম প্রতিদিন",
+    "domain": "ctgpratidin.com",
+    "url": "https://ctgpratidin.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "chattogramnews-com",
+    "nameBn": "চট্টগ্রাম নিউজ",
+    "nameEn": "চট্টগ্রাম নিউজ",
+    "domain": "chattogramnews.com",
+    "url": "https://chattogramnews.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "thedailyshangu-com",
+    "nameBn": "দৈনিক সাঙ্গু",
+    "nameEn": "দৈনিক সাঙ্গু",
+    "domain": "thedailyshangu.com",
+    "url": "https://thedailyshangu.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "comillarkagoj-com",
+    "nameBn": "দৈনিক কুমিল্লার কাগজ",
+    "nameEn": "দৈনিক কুমিল্লার কাগজ",
+    "domain": "comillarkagoj.com",
+    "url": "https://comillarkagoj.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "coxsbazarjournal-com",
+    "nameBn": "কক্সবাজার জার্নাল",
+    "nameEn": "কক্সবাজার জার্নাল",
+    "domain": "coxsbazarjournal.com",
+    "url": "https://coxsbazarjournal.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "teknaftoday-com",
+    "nameBn": "টেকনাফ টুডে",
+    "nameEn": "টেকনাফ টুডে",
+    "domain": "teknaftoday.com",
+    "url": "https://teknaftoday.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "ukhiyanews-com",
+    "nameBn": "উখিয়া নিউজ",
+    "nameEn": "উখিয়া নিউজ",
+    "domain": "ukhiyanews.com",
+    "url": "https://ukhiyanews.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "fenirshomoy-com",
+    "nameBn": "দৈনিক ফেনীর সময়",
+    "nameEn": "দৈনিক ফেনীর সময়",
+    "domain": "fenirshomoy.com",
+    "url": "https://fenirshomoy.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "lakshmipur24-com",
+    "nameBn": "লক্ষ্মীপুর২৪",
+    "nameEn": "লক্ষ্মীপুর২৪",
+    "domain": "lakshmipur24.com",
+    "url": "https://lakshmipur24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "noakhalipost-com",
+    "nameBn": "নোয়াখালী পোস্ট",
+    "nameEn": "নোয়াখালী পোস্ট",
+    "domain": "noakhalipost.com",
+    "url": "https://noakhalipost.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "noakhalitimes-com",
+    "nameBn": "নোয়াখালী টাইমস",
+    "nameEn": "নোয়াখালী টাইমস",
+    "domain": "noakhalitimes.com",
+    "url": "https://noakhalitimes.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "jugerchinta-com",
+    "nameBn": "দৈনিক যুগের চিন্তা",
+    "nameEn": "দৈনিক যুগের চিন্তা",
+    "domain": "jugerchinta.com",
+    "url": "https://jugerchinta.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "narayanganjtimes-com",
+    "nameBn": "নারায়ণগঞ্জ টাইমস",
+    "nameEn": "নারায়ণগঞ্জ টাইমস",
+    "domain": "narayanganjtimes.com",
+    "url": "https://narayanganjtimes.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "kishoreganjnews-com",
+    "nameBn": "কিশোরগঞ্জ নিউজ",
+    "nameEn": "কিশোরগঞ্জ নিউজ",
+    "domain": "kishoreganjnews.com",
+    "url": "https://kishoreganjnews.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "savarnews24-com",
+    "nameBn": "সাভার নিউজ২৪",
+    "nameEn": "সাভার নিউজ২৪",
+    "domain": "savarnews24.com",
+    "url": "https://savarnews24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "faridpurpost-com",
+    "nameBn": "ফরিদপুর পোস্ট",
+    "nameEn": "ফরিদপুর পোস্ট",
+    "domain": "faridpurpost.com",
+    "url": "https://faridpurpost.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "tangailbarta24-com",
+    "nameBn": "টাঙ্গাইল বার্তা২৪",
+    "nameEn": "টাঙ্গাইল বার্তা২৪",
+    "domain": "tangailbarta24.com",
+    "url": "https://tangailbarta24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "narsingditimes-com",
+    "nameBn": "নরসিংদী টাইমস",
+    "nameEn": "নরসিংদী টাইমস",
+    "domain": "narsingditimes.com",
+    "url": "https://narsingditimes.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "purbanchal-com",
+    "nameBn": "দৈনিক পূর্বাঞ্চল",
+    "nameEn": "দৈনিক পূর্বাঞ্চল",
+    "domain": "purbanchal.com",
+    "url": "https://purbanchal.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "dailyprobaha-com-bd",
+    "nameBn": "দৈনিক প্রবাহ",
+    "nameEn": "দৈনিক প্রবাহ",
+    "domain": "dailyprobaha.com.bd",
+    "url": "https://dailyprobaha.com.bd/",
+    "type": "regional_local"
+  },
+  {
+    "id": "khulnagazette-com",
+    "nameBn": "খুলনা গেজেট",
+    "nameEn": "খুলনা গেজেট",
+    "domain": "khulnagazette.com",
+    "url": "https://khulnagazette.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "gramerkagoj-com",
+    "nameBn": "দৈনিক গ্রামের কাগজ",
+    "nameEn": "দৈনিক গ্রামের কাগজ",
+    "domain": "gramerkagoj.com",
+    "url": "https://gramerkagoj.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "spandan-news",
+    "nameBn": "দৈনিক স্পন্দন",
+    "nameEn": "দৈনিক স্পন্দন",
+    "domain": "spandan.news",
+    "url": "https://spandan.news/",
+    "type": "regional_local"
+  },
+  {
+    "id": "patradoot-net",
+    "nameBn": "দৈনিক পত্রদূত",
+    "nameEn": "দৈনিক পত্রদূত",
+    "domain": "patradoot.net",
+    "url": "https://patradoot.net/",
+    "type": "regional_local"
+  },
+  {
+    "id": "mathabhanga-com",
+    "nameBn": "দৈনিক মাথাভাঙ্গা",
+    "nameEn": "দৈনিক মাথাভাঙ্গা",
+    "domain": "mathabhanga.com",
+    "url": "https://mathabhanga.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "sonalisangbad-com",
+    "nameBn": "দৈনিক সোনালী সংবাদ",
+    "nameEn": "দৈনিক সোনালী সংবাদ",
+    "domain": "sonalisangbad.com",
+    "url": "https://sonalisangbad.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "sunshinebd-com",
+    "nameBn": "দৈনিক সানশাইন",
+    "nameEn": "দৈনিক সানশাইন",
+    "domain": "sunshinebd.com",
+    "url": "https://sunshinebd.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "rajshahinews24-com",
+    "nameBn": "রাজশাহী নিউজ২৪",
+    "nameEn": "রাজশাহী নিউজ২৪",
+    "domain": "rajshahinews24.com",
+    "url": "https://rajshahinews24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "padmanews24-com",
+    "nameBn": "পদ্মা নিউজ২৪",
+    "nameEn": "পদ্মা নিউজ২৪",
+    "domain": "padmanews24.com",
+    "url": "https://padmanews24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "karatoa-com-bd",
+    "nameBn": "দৈনিক করতোয়া",
+    "nameEn": "দৈনিক করতোয়া",
+    "domain": "karatoa.com.bd",
+    "url": "https://karatoa.com.bd/",
+    "type": "regional_local"
+  },
+  {
+    "id": "gourbangla-com",
+    "nameBn": "দৈনিক গৌড় বাংলা",
+    "nameEn": "দৈনিক গৌড় বাংলা",
+    "domain": "gourbangla.com",
+    "url": "https://gourbangla.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "jugeralo-com",
+    "nameBn": "দৈনিক যুগের আলো",
+    "nameEn": "দৈনিক যুগের আলো",
+    "domain": "jugeralo.com",
+    "url": "https://jugeralo.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "rangpur24-com",
+    "nameBn": "রংপুর২৪",
+    "nameEn": "রংপুর২৪",
+    "domain": "rangpur24.com",
+    "url": "https://rangpur24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "dinajpur24-com",
+    "nameBn": "দিনাজপুর২৪",
+    "nameEn": "দিনাজপুর২৪",
+    "domain": "dinajpur24.com",
+    "url": "https://dinajpur24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "kurigrambarta-com",
+    "nameBn": "কুড়িগ্রাম বার্তা",
+    "nameEn": "কুড়িগ্রাম বার্তা",
+    "domain": "kurigrambarta.com",
+    "url": "https://kurigrambarta.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "gaibandhanews24-com",
+    "nameBn": "গাইবান্ধা নিউজ২৪",
+    "nameEn": "গাইবান্ধা নিউজ২৪",
+    "domain": "gaibandhanews24.com",
+    "url": "https://gaibandhanews24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "dailysylhet-com",
+    "nameBn": "দৈনিক সিলেট",
+    "nameEn": "দৈনিক সিলেট",
+    "domain": "dailysylhet.com",
+    "url": "https://dailysylhet.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "sylhettoday24-news",
+    "nameBn": "সিলেট টুডে২৪",
+    "nameEn": "সিলেট টুডে২৪",
+    "domain": "sylhettoday24.news",
+    "url": "https://sylhettoday24.news/",
+    "type": "regional_local"
+  },
+  {
+    "id": "sylhetvoice-com",
+    "nameBn": "সিলেট ভয়েস",
+    "nameEn": "সিলেট ভয়েস",
+    "domain": "sylhetvoice.com",
+    "url": "https://sylhetvoice.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "surmatimes-com",
+    "nameBn": "সুরমা টাইমস",
+    "nameEn": "সুরমা টাইমস",
+    "domain": "surmatimes.com",
+    "url": "https://surmatimes.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "mymensinghpratidin-com",
+    "nameBn": "দৈনিক ময়মনসিংহ প্রতিদিন",
+    "nameEn": "দৈনিক ময়মনসিংহ প্রতিদিন",
+    "domain": "mymensinghpratidin.com",
+    "url": "https://mymensinghpratidin.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "dainikjamalpur-com",
+    "nameBn": "দৈনিক জামালপুর",
+    "nameEn": "দৈনিক জামালপুর",
+    "domain": "dainikjamalpur.com",
+    "url": "https://dainikjamalpur.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "dailymotobad-com",
+    "nameBn": "দৈনিক মতবাদ",
+    "nameEn": "দৈনিক মতবাদ",
+    "domain": "dailymotobad.com",
+    "url": "https://dailymotobad.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "barisaltimes-com",
+    "nameBn": "বরিশাল টাইমস",
+    "nameEn": "বরিশাল টাইমস",
+    "domain": "barisaltimes.com",
+    "url": "https://barisaltimes.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "ajkerbhola-com",
+    "nameBn": "আজকের ভোলা",
+    "nameEn": "আজকের ভোলা",
+    "domain": "ajkerbhola.com",
+    "url": "https://ajkerbhola.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "parbattanews-com",
+    "nameBn": "পার্বত্য নিউজ",
+    "nameEn": "পার্বত্য নিউজ",
+    "domain": "parbattanews.com",
+    "url": "https://www.parbattanews.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "chtnews-com",
+    "nameBn": "সিএইচটি নিউজ",
+    "nameEn": "সিএইচটি নিউজ",
+    "domain": "chtnews.com",
+    "url": "https://chtnews.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "dailyrangamati-com",
+    "nameBn": "দৈনিক রাঙামাটি",
+    "nameEn": "দৈনিক রাঙামাটি",
+    "domain": "dailyrangamati.com",
+    "url": "https://dailyrangamati.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "paharbarta-com",
+    "nameBn": "পাহাড়বার্তা",
+    "nameEn": "পাহাড়বার্তা",
+    "domain": "paharbarta.com",
+    "url": "https://paharbarta.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "amaderbrahmanbaria-com",
+    "nameBn": "আমাদের ব্রাহ্মণবাড়িয়া",
+    "nameEn": "আমাদের ব্রাহ্মণবাড়িয়া",
+    "domain": "amaderbrahmanbaria.com",
+    "url": "https://amaderbrahmanbaria.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "chandpurnews-com",
+    "nameBn": "চাঁদপুর নিউজ",
+    "nameEn": "চাঁদপুর নিউজ",
+    "domain": "chandpurnews.com",
+    "url": "https://chandpurnews.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "chandpurdarpan-com",
+    "nameBn": "দৈনিক চাঁদপুর দর্পণ",
+    "nameEn": "দৈনিক চাঁদপুর দর্পণ",
+    "domain": "chandpurdarpan.com",
+    "url": "https://chandpurdarpan.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "dailystarline-com",
+    "nameBn": "দৈনিক স্টার লাইন",
+    "nameEn": "দৈনিক স্টার লাইন",
+    "domain": "dailystarline.com",
+    "url": "https://dailystarline.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "fenirtalash-com",
+    "nameBn": "ফেনীর তালাশ",
+    "nameEn": "ফেনীর তালাশ",
+    "domain": "fenirtalash.com",
+    "url": "https://fenirtalash.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "silkcitynews-com",
+    "nameBn": "সিল্কসিটি নিউজ",
+    "nameEn": "সিল্কসিটি নিউজ",
+    "domain": "silkcitynews.com",
+    "url": "https://silkcitynews.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "rajshahipost-com",
+    "nameBn": "রাজশাহী পোস্ট",
+    "nameEn": "রাজশাহী পোস্ট",
+    "domain": "rajshahipost.com",
+    "url": "https://rajshahipost.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "bograsangbad-com",
+    "nameBn": "বগুড়া সংবাদ",
+    "nameEn": "বগুড়া সংবাদ",
+    "domain": "bograsangbad.com",
+    "url": "https://bograsangbad.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "boguratimes-com",
+    "nameBn": "বগুড়া টাইমস",
+    "nameEn": "বগুড়া টাইমস",
+    "domain": "boguratimes.com",
+    "url": "https://www.boguratimes.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "joypurhatnews24-com",
+    "nameBn": "জয়পুরহাট নিউজ২৪",
+    "nameEn": "জয়পুরহাট নিউজ২৪",
+    "domain": "joypurhatnews24.com",
+    "url": "https://joypurhatnews24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "naogaonvision-com",
+    "nameBn": "নওগাঁ ভিশন",
+    "nameEn": "নওগাঁ ভিশন",
+    "domain": "naogaonvision.com",
+    "url": "https://naogaonvision.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "satkhiranews-com",
+    "nameBn": "সাতক্ষীরা নিউজ",
+    "nameEn": "সাতক্ষীরা নিউজ",
+    "domain": "satkhiranews.com",
+    "url": "https://www.satkhiranews.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "bagerhattimes-com",
+    "nameBn": "বাগেরহাট টাইমস",
+    "nameEn": "বাগেরহাট টাইমস",
+    "domain": "bagerhattimes.com",
+    "url": "https://www.bagerhattimes.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "chuadangapost-com",
+    "nameBn": "চুয়াডাঙ্গা পোস্ট",
+    "nameEn": "চুয়াডাঙ্গা পোস্ট",
+    "domain": "chuadangapost.com",
+    "url": "https://chuadangapost.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "savarsangbad-com",
+    "nameBn": "সাভার সংবাদ",
+    "nameEn": "সাভার সংবাদ",
+    "domain": "savarsangbad.com",
+    "url": "https://savarsangbad.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "keraniganjnews-com",
+    "nameBn": "কেরানীগঞ্জ নিউজ",
+    "nameEn": "কেরানীগঞ্জ নিউজ",
+    "domain": "keraniganjnews.com",
+    "url": "https://www.keraniganjnews.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "gazipurpost-com",
+    "nameBn": "গাজীপুর পোস্ট",
+    "nameEn": "গাজীপুর পোস্ট",
+    "domain": "gazipurpost.com",
+    "url": "https://gazipurpost.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "gazipurkontho-com-bd",
+    "nameBn": "গাজীপুর কণ্ঠ",
+    "nameEn": "গাজীপুর কণ্ঠ",
+    "domain": "gazipurkontho.com.bd",
+    "url": "https://gazipurkontho.com.bd/",
+    "type": "regional_local"
+  },
+  {
+    "id": "madaripurprotidin-com",
+    "nameBn": "মাদারীপুর প্রতিদিন",
+    "nameEn": "মাদারীপুর প্রতিদিন",
+    "domain": "madaripurprotidin.com",
+    "url": "https://madaripurprotidin.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "manikganj24-com",
+    "nameBn": "মানিকগঞ্জ নিউজ২৪",
+    "nameEn": "মানিকগঞ্জ নিউজ২৪",
+    "domain": "manikganj24.com",
+    "url": "https://www.manikganj24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "munshiganjprotidin-com",
+    "nameBn": "মুন্সিগঞ্জ প্রতিদিন",
+    "nameEn": "মুন্সিগঞ্জ প্রতিদিন",
+    "domain": "munshiganjprotidin.com",
+    "url": "https://munshiganjprotidin.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "narsingdimirror-com",
+    "nameBn": "নরসিংদী মিরর",
+    "nameEn": "নরসিংদী মিরর",
+    "domain": "narsingdimirror.com",
+    "url": "https://www.narsingdimirror.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "rajbariprotidin-com",
+    "nameBn": "রাজবাড়ী প্রতিদিন",
+    "nameEn": "রাজবাড়ী প্রতিদিন",
+    "domain": "rajbariprotidin.com",
+    "url": "https://rajbariprotidin.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "shariatpurtimes-com",
+    "nameBn": "শরীয়তপুর টাইমস",
+    "nameEn": "শরীয়তপুর টাইমস",
+    "domain": "shariatpurtimes.com",
+    "url": "https://shariatpurtimes.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "raozannews-com",
+    "nameBn": "রাউজান নিউজ",
+    "nameEn": "রাউজান নিউজ",
+    "domain": "raozannews.com",
+    "url": "https://raozannews.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "teknaf24-com",
+    "nameBn": "টেকনাফ২৪",
+    "nameEn": "টেকনাফ২৪",
+    "domain": "teknaf24.com",
+    "url": "https://teknaf24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "chapaitimes-com",
+    "nameBn": "চাঁপাই টাইমস",
+    "nameEn": "চাঁপাই টাইমস",
+    "domain": "chapaitimes.com",
+    "url": "https://chapaitimes.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "sirajganjnews24-com",
+    "nameBn": "সিরাজগঞ্জ নিউজ২৪",
+    "nameEn": "সিরাজগঞ্জ নিউজ২৪",
+    "domain": "sirajganjnews24.com",
+    "url": "https://sirajganjnews24.com/",
+    "type": "regional_local"
+  },
+  {
+    "id": "radionalta-com",
+    "nameBn": "রেডিও নলতা",
+    "nameEn": "রেডিও নলতা",
+    "domain": "radionalta.com",
+    "url": "https://radionalta.com/",
+    "type": "radio"
+  },
+  {
+    "id": "radiomeghna-com",
+    "nameBn": "রেডিও মেঘনা",
+    "nameEn": "রেডিও মেঘনা",
+    "domain": "radiomeghna.com",
+    "url": "https://radiomeghna.com/",
+    "type": "radio"
+  }
+]
