@@ -216,9 +216,7 @@ export function MapWorkspace({
   const isDark = theme === 'dark';
   const [panelOpen, setPanelOpen] = useState(true);
   const [mapLayerMode, setMapLayerMode] = useState<'both' | 'pins' | 'hotspots'>('both');
-  const [mapEngine, setMapEngine] = useState<'free' | 'google'>(() =>
-    MAPS_API_KEY && !gmpQuotaExceeded ? 'google' : 'free'
-  );
+  const [mapEngine, setMapEngine] = useState<'free' | 'google'>('free');
   const [hoveredMarker, setHoveredMarker] = useState<IncidentRecord | null>(null);
   const [camera, setCamera] = useState({
     lat: BANGLADESH_CENTER[0],
@@ -483,14 +481,30 @@ export function MapWorkspace({
         {/* Live Auto-Crawl Control Bar */}
         <div className="flex items-center justify-between gap-2 border-b border-[#E8ECE9] bg-[#F4F7F5] px-4 py-2.5 text-[12px] dark:border-[#242A27] dark:bg-[#131816]">
           <div className="min-w-0">
-            <div className="font-semibold text-[#183D34] dark:text-[#34D399]">
-              {crawlStatus?.isCrawling
-                ? lang === 'bn'
-                  ? '১৫২টি গণমাধ্যম ক্রল হচ্ছে...'
-                  : 'Crawling 152 outlets...'
-                : lang === 'bn'
-                  ? `অটো-ক্রল · ${formatNum(crawlStatus?.totalCrawledReports ?? 0, lang)}টি লাইভ নিউজ`
-                  : `Auto-Crawl · ${crawlStatus?.totalCrawledReports ?? 0} live`}
+            <div className="flex items-center gap-1.5 font-semibold text-[#183D34] dark:text-[#34D399]">
+              <span
+                aria-hidden="true"
+                className={`inline-block h-2 w-2 shrink-0 rounded-full ${
+                  crawlStatus?.isCrawling
+                    ? 'animate-ping bg-[#D97706]'
+                    : crawlStatus
+                      ? 'animate-pulse bg-[#10B981]'
+                      : 'bg-[#9CA6A0]'
+                }`}
+              />
+              <span className="truncate">
+                {crawlStatus?.isCrawling
+                  ? lang === 'bn'
+                    ? '১৫২টি গণমাধ্যম ক্রল হচ্ছে...'
+                    : 'Crawling 152 outlets...'
+                  : crawlStatus
+                    ? lang === 'bn'
+                      ? `অটো-ক্রল চালু · ${formatNum(crawlStatus.totalCrawledReports, lang)}টি নিউজ`
+                      : `Auto-Crawl ON · ${crawlStatus.totalCrawledReports} live`
+                    : lang === 'bn'
+                      ? 'অটো-ক্রল চালু হচ্ছে...'
+                      : 'Starting auto-crawl...'}
+              </span>
             </div>
             <div className="font-mono-num truncate text-[11px] text-[#5C6861] dark:text-[#8E9A94]">
               {crawlStatus
@@ -498,8 +512,8 @@ export function MapWorkspace({
                     lang === 'bn' ? 'সূত্র পরীক্ষিত' : 'checked'
                   }`
                 : lang === 'bn'
-                  ? 'সার্ভারের সাথে যুক্ত হচ্ছে...'
-                  : 'Connecting...'}
+                  ? 'লাইভ ফিডের সাথে যুক্ত হচ্ছে...'
+                  : 'Connecting to live feed...'}
               {crawlStatus?.lastCrawlFinishedAt &&
                 ` · ${new Date(crawlStatus.lastCrawlFinishedAt).toLocaleTimeString(
                   lang === 'bn' ? 'bn-BD' : 'en-US',
@@ -955,18 +969,14 @@ export function MapWorkspace({
           />
         )}
 
-        {/* Map Engine Switcher (shown when Google Maps key is also available) */}
+        {/* Map Engine Switcher (OpenStreetMap default, Google Maps optional when key is set) */}
         {MAPS_API_KEY && !gmpQuotaExceeded && (
           <button
             type="button"
             onClick={() => setMapEngine((m) => (m === 'google' ? 'free' : 'google'))}
             className="absolute top-3 left-36 z-[900] hidden h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D7DED9] bg-white/95 px-3 text-[12px] font-semibold text-[#183D34] shadow-md backdrop-blur-sm transition-colors hover:bg-[#F2F4F3] sm:inline-flex dark:border-[#2E3531] dark:bg-[#181C1A]/95 dark:text-[#34D399]"
           >
-            {useGoogleMaps
-              ? lang === 'bn'
-                ? 'ফ্রি ম্যাপ (OSM)'
-                : 'Free Map (OSM)'
-              : 'Google Maps'}
+            {useGoogleMaps ? 'OpenStreetMap' : 'Google Maps'}
           </button>
         )}
 

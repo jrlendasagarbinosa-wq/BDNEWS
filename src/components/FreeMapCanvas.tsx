@@ -21,9 +21,9 @@ interface FreeMapCanvasProps {
   onSelectDistrict: (districtId: string) => void;
 }
 
-const LIGHT_TILE_URL = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-const DARK_TILE_URL = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const OSM_FALLBACK_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const OSM_PRIMARY_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const CARTO_LIGHT_FALLBACK = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+const CARTO_DARK_FALLBACK = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 
 export function FreeMapCanvas({
   positionedIncidents,
@@ -48,7 +48,7 @@ export function FreeMapCanvas({
   const onSelectDistrictRef = useRef(onSelectDistrict);
   onSelectDistrictRef.current = onSelectDistrict;
 
-  // Initialize Leaflet map once
+  // Initialize Leaflet map once with OpenStreetMap
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
@@ -56,7 +56,7 @@ export function FreeMapCanvas({
       center: [BANGLADESH_CENTER[0], BANGLADESH_CENTER[1]],
       zoom: 7,
       minZoom: 6,
-      maxZoom: 18,
+      maxZoom: 19,
       zoomControl: false,
     });
 
@@ -81,7 +81,7 @@ export function FreeMapCanvas({
     };
   }, []);
 
-  // Swap free basemap tiles when theme changes (with automatic OSM fallback on tile errors)
+  // Load OpenStreetMap tiles (with CARTO fallback if OSM is temporarily blocked)
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -91,12 +91,17 @@ export function FreeMapCanvas({
       tileLayerRef.current = null;
     }
 
-    const primaryUrl = isDark ? DARK_TILE_URL : LIGHT_TILE_URL;
+    const tilePane = map.getPane('tilePane');
     let switchedToFallback = false;
 
-    const layer = L.tileLayer(primaryUrl, {
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-      subdomains: 'abcd',
+    if (tilePane) {
+      tilePane.style.filter = isDark
+        ? 'invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%)'
+        : '';
+    }
+
+    const layer = L.tileLayer(OSM_PRIMARY_URL, {
+      attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19,
     });
 
@@ -104,8 +109,11 @@ export function FreeMapCanvas({
       if (switchedToFallback || !mapRef.current) return;
       switchedToFallback = true;
       mapRef.current.removeLayer(layer);
-      const fallback = L.tileLayer(OSM_FALLBACK_URL, {
-        attribution: '&copy; OpenStreetMap contributors',
+      const pane = mapRef.current.getPane('tilePane');
+      if (pane) pane.style.filter = '';
+      const fallback = L.tileLayer(isDark ? CARTO_DARK_FALLBACK : CARTO_LIGHT_FALLBACK, {
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        subdomains: 'abcd',
         maxZoom: 19,
       });
       fallback.addTo(mapRef.current);

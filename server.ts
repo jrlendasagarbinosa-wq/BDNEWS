@@ -79,7 +79,7 @@ interface SourceCrawlStatus {
 const DATA_DIR = path.resolve(__dirname, 'src/data');
 const CACHE_FILE = path.resolve(__dirname, '.crawler_cache.json');
 const PORT = Number(process.env.PORT) || 3000;
-const AUTO_CRAWL_INTERVAL_MS = 5 * 60 * 1000; // Every 5 minutes
+const AUTO_CRAWL_INTERVAL_MS = 3 * 60 * 1000; // Every 3 minutes
 const FETCH_TIMEOUT_MS = 5500;
 const MAX_RESPONSE_BYTES = 1_200_000;
 
@@ -497,6 +497,13 @@ try {
     if (cached?.lastCrawlFinishedAt) {
       lastCrawlFinishedAt = cached.lastCrawlFinishedAt;
     }
+    if (Array.isArray(cached?.sourceStatuses)) {
+      for (const st of cached.sourceStatuses as SourceCrawlStatus[]) {
+        if (st && typeof st.id === 'string' && sourceStatusMap.has(st.id)) {
+          sourceStatusMap.set(st.id, st);
+        }
+      }
+    }
   }
 } catch {
   // ignore corrupted cache
@@ -509,6 +516,7 @@ function saveCache() {
       JSON.stringify({
         lastCrawlFinishedAt,
         reports: crawledReports.slice(0, 600),
+        sourceStatuses: [...sourceStatusMap.values()],
       })
     );
   } catch {
@@ -796,11 +804,15 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`বাংলাদেশের ক্রাইম ম্যাপ server running on http://0.0.0.0:${PORT}`);
-    // Initial fast crawl 2s after boot so live data begins populating immediately
+    // Initial fast crawl 1.5s after boot so live data populates immediately
     setTimeout(() => {
       void runCrawlBatch({ batch: 'fast' });
-    }, 2000);
-    // Automatic periodic crawl every 5 minutes across all 152 declared sources
+    }, 1500);
+    // Full 152-source sweep 12s after boot so every outlet is checked promptly
+    setTimeout(() => {
+      void runCrawlBatch({ batch: 'all' });
+    }, 12_000);
+    // Automatic periodic crawl every 3 minutes across all 152 declared sources
     setInterval(() => {
       void runCrawlBatch({ batch: 'all' });
     }, AUTO_CRAWL_INTERVAL_MS);

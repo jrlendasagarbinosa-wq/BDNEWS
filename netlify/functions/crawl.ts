@@ -1,3 +1,4 @@
+import fs from 'fs';
 import districtsRaw from '../../src/data/districts.json';
 import sourcesRaw from '../../src/data/sources.json';
 import upazilasRaw from '../../src/data/upazilas.json';
@@ -87,10 +88,11 @@ const sources = sourcesRaw as SourceItem[];
 const districts = districtsRaw as DistrictItem[];
 const upazilas = upazilasRaw as UpazilaItem[];
 
-const AUTO_CRAWL_INTERVAL_MS = 5 * 60 * 1000;
+const AUTO_CRAWL_INTERVAL_MS = 3 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 3800;
 const MAX_RESPONSE_BYTES = 1_000_000;
 const MAX_SERVERLESS_BATCH = 24;
+const TMP_CACHE_FILE = '/tmp/bd_crime_crawl_cache.json';
 
 const ALLOWED_DOMAINS = new Set<string>();
 for (const s of sources) {
@@ -450,6 +452,44 @@ for (const s of sources) {
   });
 }
 
+// Hydrate from warm /tmp cache if present
+try {
+  if (fs.existsSync(TMP_CACHE_FILE)) {
+    const cached = JSON.parse(fs.readFileSync(TMP_CACHE_FILE, 'utf8'));
+    if (Array.isArray(cached?.reports)) {
+      crawledReports = cached.reports.slice(0, 600);
+    }
+    if (typeof cached?.lastCrawlFinishedAt === 'string') {
+      lastCrawlFinishedAt = cached.lastCrawlFinishedAt;
+      lastCrawlFinishedMs = Date.parse(cached.lastCrawlFinishedAt) || 0;
+    }
+    if (Array.isArray(cached?.sourceStatuses)) {
+      for (const st of cached.sourceStatuses as SourceCrawlStatus[]) {
+        if (st && typeof st.id === 'string' && sourceStatusMap.has(st.id)) {
+          sourceStatusMap.set(st.id, st);
+        }
+      }
+    }
+  }
+} catch {
+  // ignore unreadable tmp cache
+}
+
+function saveTmpCache() {
+  try {
+    fs.writeFileSync(
+      TMP_CACHE_FILE,
+      JSON.stringify({
+        lastCrawlFinishedAt,
+        reports: crawledReports.slice(0, 600),
+        sourceStatuses: [...sourceStatusMap.values()],
+      })
+    );
+  } catch {
+    // ignore read-only fs errors
+  }
+}
+
 async function crawlSingleSource(
   source: SourceItem,
   targetDate?: string
@@ -543,7 +583,7 @@ async function crawlSingleSource(
   return found;
 }
 
-async function runCrawlBatch(options?: {
+export async function runCrawlBatch(options?: {
   batch?: string;
   sourceId?: string;
   targetDate?: string;
@@ -618,6 +658,7 @@ async function runCrawlBatch(options?: {
 
     lastCrawlFinishedAt = new Date().toISOString();
     lastCrawlFinishedMs = Date.now();
+    saveTmpCache();
   })();
 
   try {
@@ -635,7 +676,7 @@ async function runCrawlBatch(options?: {
   };
 }
 
-function getStatusSnapshot() {
+export function getStatusSnapshot() {
   const statuses = [...sourceStatusMap.values()];
   const okCount = statuses.filter((s) => s.status === 'ok').length;
   const emptyCount = statuses.filter((s) => s.status === 'empty').length;

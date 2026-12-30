@@ -49,6 +49,19 @@ import type {
 
 const STORAGE_THEME_KEY = 'bd_crime_map_theme_v1';
 const STORAGE_LANG_KEY = 'bd_crime_map_lang_v1';
+const STORAGE_CRAWL_CACHE_KEY = 'bd_crime_map_crawl_cache_v1';
+const AUTO_RECRAWL_MS = 3 * 60 * 1000;
+
+function loadCachedCrawledReports(): IncidentRecord[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_CRAWL_CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as IncidentRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
 
 const DEFAULT_FILTERS: FilterState = {
   search: '',
@@ -89,7 +102,9 @@ export default function App() {
   const [citizenReports, setCitizenReports] = useState<IncidentRecord[]>([]);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [firestoreQuotaExceeded, setFirestoreQuotaExceeded] = useState(false);
-  const [crawledReports, setCrawledReports] = useState<IncidentRecord[]>([]);
+  const [crawledReports, setCrawledReports] = useState<IncidentRecord[]>(() =>
+    loadCachedCrawledReports()
+  );
   const [crawlStatus, setCrawlStatus] = useState<CrawlStatusSnapshot | null>(null);
 
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
@@ -149,18 +164,39 @@ export default function App() {
         fetch('/api/crawl/status'),
         fetch('/api/crawl/reports'),
       ]);
-      if (statusRes.ok) {
+      const statusIsJson =
+        statusRes.ok && (statusRes.headers.get('content-type') ?? '').includes('application/json');
+      const reportsIsJson =
+        reportsRes.ok &&
+        (reportsRes.headers.get('content-type') ?? '').includes('application/json');
+
+      if (statusIsJson) {
         const st = (await statusRes.json()) as CrawlStatusSnapshot;
         setCrawlStatus(st);
+        const ageMs = st.lastCrawlFinishedAt
+          ? Date.now() - Date.parse(st.lastCrawlFinishedAt)
+          : Infinity;
+        if (!st.isCrawling && (st.totalCrawledReports === 0 || ageMs > AUTO_RECRAWL_MS)) {
+          void fetch('/api/crawl/run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ batch: 'fast' }),
+          }).catch(() => {});
+        }
       }
-      if (reportsRes.ok) {
+      if (reportsIsJson) {
         const data = (await reportsRes.json()) as { reports?: IncidentRecord[] };
         if (Array.isArray(data.reports)) {
           setCrawledReports(data.reports);
+          try {
+            localStorage.setItem(STORAGE_CRAWL_CACHE_KEY, JSON.stringify(data.reports.slice(0, 200)));
+          } catch {
+            // ignore storage quota errors
+          }
         }
       }
     } catch {
-      // Backend crawler may still be booting; fail silently and retry next poll
+      // Backend crawler may still be booting; keep cached reports and retry next poll
     }
   }, []);
 
@@ -173,7 +209,7 @@ export default function App() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(opts ?? { batch: 'all' }),
         });
-        if (res.ok) {
+        if (res.ok && (res.headers.get('content-type') ?? '').includes('application/json')) {
           const data = (await res.json()) as { status?: CrawlStatusSnapshot };
           if (data.status) setCrawlStatus(data.status);
           await fetchLiveUpdates();
@@ -187,14 +223,20 @@ export default function App() {
     [fetchLiveUpdates]
   );
 
-  // Initial load + automatic background sync polling every 30s
+  // Initial load + automatic background sync (30s poll) + auto re-crawl every 3 minutes
   useEffect(() => {
     void fetchLiveUpdates();
-    const timer = window.setInterval(() => {
+    const pollTimer = window.setInterval(() => {
       void fetchLiveUpdates();
     }, 30_000);
-    return () => window.clearInterval(timer);
-  }, [fetchLiveUpdates]);
+    const crawlTimer = window.setInterval(() => {
+      void triggerCrawl({ batch: 'fast' });
+    }, AUTO_RECRAWL_MS);
+    return () => {
+      window.clearInterval(pollTimer);
+      window.clearInterval(crawlTimer);
+    };
+  }, [fetchLiveUpdates, triggerCrawl]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
